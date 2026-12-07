@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Buddy — Vibe-Based Movie &amp; Series Finder for India</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'obsidian': '#0B0D14',
+                        'theater-card': '#141824',
+                        'amber-gold': '#F59E0B',
+                        'soft-crimson': '#E11D48',
+                        'surface': '#0B0D14',
+                        'on-surface': '#F0F0FA',
+                        'surface-container-low': '#141824',
+                        'surface-container': '#171B27',
+                        'surface-container-high': '#2C303D',
+                        'on-surface-variant': '#AAAAB4',
+                        'outline': '#757680',
+                        'outline-variant': '#2C303D',
+                        'primary': '#F59E0B',
+                        'on-primary': '#2A1700',
+                        'primary-container': '#472A00',
+                        'on-primary-container': '#FFDDB8',
+                        'secondary': '#E11D48',
+                        'on-secondary': '#FFFFFF',
+                        'secondary-container': '#68001A',
+                        'on-secondary-container': '#FFDADA',
+                        'success': '#34D399',
+                        'on-success': '#002114',
+                        'error': '#FF5449',
+                        'on-error': '#410002',
+                    },
+                    borderRadius: {
+                        'sm': '6px',
+                        'DEFAULT': '10px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '48px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Instrument Sans"', 'sans-serif'],
+                        'headline': ['"Instrument Sans"', 'sans-serif'],
+                        'title': ['"Instrument Sans"', 'sans-serif'],
+                        'body': ['"Red Hat Text"', 'sans-serif'],
+                        'label': ['"Instrument Sans"', 'sans-serif'],
+                    },
+                    fontSize: {
+                        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+                        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+                        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+                        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+                        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+                        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+                        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '120ms',
+                        'surface-enter': '220ms',
+                        'surface-exit': '150ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                        'surface-exit': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Red+Hat+Text:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+    <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <main
+            class="flex-1 w-full max-w-7xl mx-auto px-gutter-md sm:px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+            <!-- 1. Hero & Search Bar -->
+            <section aria-labelledby="hero-title"
+                class="flex flex-col items-center text-center gap-gutter-lg pt-gutter-sm">
+                <div class="flex flex-col items-center gap-gutter-sm max-w-2xl">
+                    <div
+                        class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full bg-surface-container-low border border-outline-variant">
+                        <span class="material-symbols-outlined text-primary text-body-md"
+                            aria-hidden="true">movie_filter</span>
+                        <span data-design-text-token="label-sm"
+                            class="font-label text-label-sm text-primary uppercase tracking-wider">India Streaming
+                            Discovery</span>
+                    </div>
+                    <h1 id="hero-title" data-component-id="typography-display" data-component-type="typography"
+                        data-component-variant="display" data-design-text-token="display-lg"
+                        class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                        Movie Buddy</h1>
+                    <p data-component-id="typography-body" data-component-type="typography"
+                        data-component-variant="body" data-design-text-token="body-lg"
+                        class="font-body text-body-lg text-on-surface-variant text-pretty">Vibe-based movie &amp; series
+                        finder for India (3,000 curated titles).</p>
+                </div>
+
+                <!-- Natural-language Search Form -->
+                <div class="w-full max-w-3xl flex flex-col gap-gutter-md">
+                    <form id="vibe-search-form" data-component-id="searchbar-standard" data-component-type="searchbar"
+                        data-component-variant="standard" role="search"
+                        class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm p-gutter-sm rounded-lg bg-surface-container-low/90 backdrop-blur-md border border-outline-variant focus-within:border-primary transition-colors duration-state-change ease-state-change">
+                        <div class="flex items-center gap-gutter-sm flex-1 px-gutter-sm">
+                            <span class="material-symbols-outlined text-primary text-title-lg shrink-0"
+                                aria-hidden="true">auto_awesome</span>
+                            <input id="vibe-search-input" type="search"
+                                value="Feel-good Hindi comedy about friends under 150 mins"
+                                aria-label="Describe your movie or series vibe"
+                                placeholder="Describe your mood, watch time, language, or a title you loved..."
+                                class="w-full bg-transparent border-0 text-body-lg text-on-surface placeholder:text-on-surface-variant focus:ring-0 focus:outline-none py-gutter-sm">
+                        </div>
+                        <button data-component-id="button-primary" data-component-type="button"
+                            data-component-variant="primary" type="submit"
+                            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3 rounded-md bg-primary text-on-primary font-label hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+                            <span data-design-text-token="label-lg" class="text-label-lg">Find My Vibe</span>
+                        </button>
+                    </form>
+
+                    <!-- 4 Clickable Example Prompt Chips -->
+                    <div class="flex flex-wrap items-center justify-center gap-gutter-sm"
+                        aria-label="Example vibe prompts">
+                        <button data-component-id="chip-action" data-component-type="chip"
+                            data-component-variant="suggestion" type="button"
+                            data-prompt="Feel-good Hindi comedy under 2.5 hrs"
+                            class="prompt-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            <span data-design-text-token="label-md" class="text-label-md">Feel-good Hindi comedy under
+                                2.5 hrs</span>
+                        </button>
+                        <button data-component-id="chip-action" data-component-type="chip"
+                            data-component-variant="suggestion" type="button"
+                            data-prompt="Free-to-watch suspenseful thriller"
+                            class="prompt-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            <span data-design-text-token="label-md" class="text-label-md">Free-to-watch suspenseful
+                                thriller</span>
+                        </button>
+                        <button data-component-id="chip-action" data-component-type="chip"
+                            data-component-variant="suggestion" type="button"
+                            data-prompt="Kannada light comedy on JioHotstar"
+                            class="prompt-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            <span data-design-text-token="label-md" class="text-label-md">Kannada light comedy on
+                                JioHotstar</span>
+                        </button>
+                        <button data-component-id="chip-action" data-component-type="chip"
+                            data-component-variant="suggestion" type="button"
+                            data-prompt="More like Iron Man for a weekend binge"
+                            class="prompt-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            <span data-design-text-token="label-md" class="text-label-md">More like Iron Man for a
+                                weekend binge</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Compact Unique Feature Controls Bar -->
+            <section aria-label="Vibe refinement controls" class="flex flex-col gap-gutter-md">
+                <div
+                    class="rounded-lg bg-surface-container-low/85 backdrop-blur-md border border-outline-variant p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                        <!-- Vibe Mixer Toggle -->
+                        <button id="btn-vibe-mixer" data-component-id="chip-with-icon" data-component-type="chip"
+                            data-component-variant="filter" aria-pressed="false" type="button"
+                            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            <span class="material-symbols-outlined text-body-md text-primary"
+                                aria-hidden="true">tune</span>
+                            <span data-design-text-token="label-md" class="text-label-md">Vibe Mixer</span>
+                        </button>
+
+                        <!-- Friend Group Pick Toggle -->
+                        <button id="btn-group-pick" data-component-id="chip-with-icon" data-component-type="chip"
+                            data-component-variant="filter" aria-pressed="false" type="button"
+                            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            <span class="material-symbols-outlined text-body-md text-primary"
+                                aria-hidden="true">group</span>
+                            <span data-design-text-token="label-md" class="text-label-md">Friend Group Pick</span>
+                        </button>
+
+                        <!-- Watch-Time Match Dropdown -->
+                        <div
+                            class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface">
+                            <span class="material-symbols-outlined text-body-md text-primary"
+                                aria-hidden="true">schedule</span>
+                            <label for="watch-time-select" class="sr-only">Watch-Time Match</label>
+                            <select id="watch-time-select" aria-label="Watch-Time Match"
+                                class="bg-transparent border-0 text-label-md font-label text-on-surface focus:ring-0 focus:outline-none py-0 pr-gutter-lg pl-0 cursor-pointer">
+                                <option value="150" class="bg-surface-container text-on-surface" selected>Watch-Time:
+                                    Under 150 min</option>
+                                <option value="120" class="bg-surface-container text-on-surface">Watch-Time: Under 120
+                                    min</option>
+                                <option value="binge" class="bg-surface-container text-on-surface">Watch-Time: Weekend
+                                    Binge</option>
+                                <option value="any" class="bg-surface-container text-on-surface">Watch-Time: Any length
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Content Comfort Filter Toggle -->
+                        <button id="btn-comfort-filter" data-component-id="chip-with-icon" data-component-type="chip"
+                            data-component-variant="filter" aria-pressed="false" type="button"
+                            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            <span class="material-symbols-outlined text-body-md text-secondary"
+                                aria-hidden="true">shield</span>
+                            <span data-design-text-token="label-md" class="text-label-md">Content Comfort Filter</span>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                        <!-- Surprise Me Button -->
+                        <button id="btn-surprise-me" data-component-id="button-with-icon" data-component-type="button"
+                            data-component-variant="with-icon" type="button"
+                            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-secondary-container border border-secondary text-on-secondary-container font-label hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                            <span class="material-symbols-outlined text-body-md" aria-hidden="true">casino</span>
+                            <span data-design-text-token="label-md" class="text-label-md">Surprise Me</span>
+                        </button>
+
+                        <!-- Compare Picks Toggle -->
+                        <button id="btn-compare-toggle" data-component-id="chip-with-icon" data-component-type="chip"
+                            data-component-variant="filter" aria-pressed="false" type="button"
+                            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            <span class="material-symbols-outlined text-body-md text-primary"
+                                aria-hidden="true">compare_arrows</span>
+                            <span id="compare-toggle-label" data-design-text-token="label-md"
+                                class="text-label-md tabular-nums">Compare Picks (0/3)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progressive Disclosure Panel: Vibe Mixer -->
+                <div id="panel-vibe-mixer" hidden
+                    class="rounded-lg bg-surface-container-low/95 border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Vibe
+                            Mixer — Combine 2+ moods</span>
+                        <span data-design-text-token="label-sm"
+                            class="font-label text-label-sm text-on-surface-variant">Select moods to blend
+                            results</span>
+                    </div>
+                    <div class="flex flex-wrap gap-gutter-sm">
+                        <button type="button" data-mood="Feel-Good" aria-pressed="true"
+                            class="mood-pill px-gutter-md py-1.5 rounded-full bg-primary-container border border-primary text-on-primary-container text-label-md font-label">Feel-Good</button>
+                        <button type="button" data-mood="Comedy" aria-pressed="true"
+                            class="mood-pill px-gutter-md py-1.5 rounded-full bg-primary-container border border-primary text-on-primary-container text-label-md font-label">Comedy</button>
+                        <button type="button" data-mood="Mystery" aria-pressed="false"
+                            class="mood-pill px-gutter-md py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant text-label-md font-label">Mystery</button>
+                        <button type="button" data-mood="Thriller" aria-pressed="false"
+                            class="mood-pill px-gutter-md py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant text-label-md font-label">Thriller</button>
+                        <button type="button" data-mood="Slice-of-Life" aria-pressed="false"
+                            class="mood-pill px-gutter-md py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant text-label-md font-label">Slice-of-Life</button>
+                        <button type="button" data-mood="Sci-Fi Action" aria-pressed="false"
+                            class="mood-pill px-gutter-md py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant text-label-md font-label">Sci-Fi
+                            Action</button>
+                    </div>
+                </div>
+
+                <!-- Progressive Disclosure Panel: Content Comfort Filter -->
+                <div id="panel-comfort-filter" hidden
+                    class="rounded-lg bg-surface-container-low/95 border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Content
+                            Comfort Filter — Exclude triggers</span>
+                        <span data-design-text-token="label-sm"
+                            class="font-label text-label-sm text-on-surface-variant">Multi-select exclusions</span>
+                    </div>
+                    <div class="flex flex-wrap gap-gutter-md">
+                        <label
+                            class="inline-flex items-center gap-gutter-xs cursor-pointer text-body-sm text-on-surface">
+                            <input type="checkbox" value="Violence"
+                                class="comfort-checkbox rounded-sm bg-surface-container border-outline-variant text-secondary focus:ring-secondary">
+                            <span data-design-text-token="body-sm">Violence</span>
+                        </label>
+                        <label
+                            class="inline-flex items-center gap-gutter-xs cursor-pointer text-body-sm text-on-surface">
+                            <input type="checkbox" value="Gore"
+                                class="comfort-checkbox rounded-sm bg-surface-container border-outline-variant text-secondary focus:ring-secondary">
+                            <span data-design-text-token="body-sm">Gore</span>
+                        </label>
+                        <label
+                            class="inline-flex items-center gap-gutter-xs cursor-pointer text-body-sm text-on-surface">
+                            <input type="checkbox" value="Sexual content"
+                                class="comfort-checkbox rounded-sm bg-surface-container border-outline-variant text-secondary focus:ring-secondary">
+                            <span data-design-text-token="body-sm">Sexual content</span>
+                        </label>
+                        <label
+                            class="inline-flex items-center gap-gutter-xs cursor-pointer text-body-sm text-on-surface">
+                            <input type="checkbox" value="Drugs"
+                                class="comfort-checkbox rounded-sm bg-surface-container border-outline-variant text-secondary focus:ring-secondary">
+                            <span data-design-text-token="body-sm">Drugs</span>
+                        </label>
+                        <label
+                            class="inline-flex items-center gap-gutter-xs cursor-pointer text-body-sm text-on-surface">
+                            <input type="checkbox" value="Strong language"
+                                class="comfort-checkbox rounded-sm bg-surface-container border-outline-variant text-secondary focus:ring-secondary">
+                            <span data-design-text-token="body-sm">Strong language</span>
+                        </label>
+                        <label
+                            class="inline-flex items-center gap-gutter-xs cursor-pointer text-body-sm text-on-surface">
+                            <input type="checkbox" value="Adults only"
+                                class="comfort-checkbox rounded-sm bg-surface-container border-outline-variant text-secondary focus:ring-secondary">
+                            <span data-design-text-token="body-sm">Adults only</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Vibe DNA & Example Q&A Strip -->
+            <section aria-label="Vibe DNA and AI answer preview"
+                class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+                <!-- Vibe DNA Badge Card -->
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+                    class="lg:col-span-5 rounded-lg bg-surface-container-low/90 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                    <header class="flex items-center justify-between gap-gutter-sm">
+                        <div class="flex items-center gap-gutter-sm">
+                            <span class="material-symbols-outlined text-primary text-title-lg"
+                                aria-hidden="true">genetics</span>
+                            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Vibe
+                                DNA</h2>
+                        </div>
+                        <span data-design-text-token="label-sm"
+                            class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container shrink-0">Active
+                            Profile</span>
+                    </header>
+                    <div class="grid grid-cols-2 gap-gutter-sm sm:gap-gutter-md">
+                        <div
+                            class="flex flex-col gap-gutter-xs p-gutter-sm rounded-md bg-surface-container border border-outline-variant">
+                            <span data-design-text-token="label-sm"
+                                class="font-label text-label-sm text-on-surface-variant uppercase">Mood</span>
+                            <span id="dna-mood" data-design-text-token="label-md"
+                                class="font-label text-label-md text-primary">Warm · Feel-Good</span>
+                        </div>
+                        <div
+                            class="flex flex-col gap-gutter-xs p-gutter-sm rounded-md bg-surface-container border border-outline-variant">
+                            <span data-design-text-token="label-sm"
+                                class="font-label text-label-sm text-on-surface-variant uppercase">Themes</span>
+                            <span id="dna-themes" data-design-text-token="label-md"
+                                class="font-label text-label-md text-on-surface">Friendship · Nostalgia</span>
+                        </div>
+                        <div
+                            class="flex flex-col gap-gutter-xs p-gutter-sm rounded-md bg-surface-container border border-outline-variant">
+                            <span data-design-text-token="label-sm"
+                                class="font-label text-label-sm text-on-surface-variant uppercase">Language</span>
+                            <span id="dna-language" data-design-text-token="label-md"
+                                class="font-label text-label-md text-on-surface">Hindi</span>
+                        </div>
+                        <div
+                            class="flex flex-col gap-gutter-xs p-gutter-sm rounded-md bg-surface-container border border-outline-variant">
+                            <span data-design-text-token="label-sm"
+                                class="font-label text-label-sm text-on-surface-variant uppercase">Intensity</span>
+                            <span id="dna-intensity" data-design-text-token="label-md"
+                                class="font-label text-label-md text-on-secondary-container">Light · Comfort</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Example Question & Answer Preview -->
+                <article data-component-id="card-qa-preview" data-component-type="card"
+                    data-component-variant="elevated"
+                    class="lg:col-span-7 rounded-lg bg-surface-container-low/90 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                    <div class="flex flex-col gap-gutter-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-xs sm:gap-gutter-sm">
+                            <span data-design-text-token="label-sm"
+                                class="font-label text-label-sm px-gutter-sm py-0.5 rounded-sm bg-surface-container-high text-on-surface-variant uppercase w-fit shrink-0">User
+                                Question</span>
+                            <p id="qa-question" data-design-text-token="title-md"
+                                class="font-title text-title-md text-on-surface">&#34;Feel-good Hindi comedy about
+                                friends under 150 mins&#34;</p>
+                        </div>
+                        <div
+                            class="p-gutter-md rounded-md bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs">
+                            <div class="flex items-center gap-gutter-xs">
+                                <span class="material-symbols-outlined text-primary text-body-md"
+                                    aria-hidden="true">smart_toy</span>
+                                <span data-design-text-token="label-md" class="font-label text-label-md text-primary">AI
+                                    Vibe Summary (Spoiler-Free)</span>
+                            </div>
+                            <p id="qa-answer" data-design-text-token="body-md"
+                                class="font-body text-body-md text-on-surface-variant text-pretty">
+                                Matched on warm ensemble camaraderie, gentle humor, and tight pacing under 150 minutes.
+                                Each pick pairs low-stress storytelling with relatable Indian friendships and verified
+                                streaming access in India.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Side-by-Side Compare Picks Panel (Shown when Compare Picks toggle is active) -->
+            <section id="compare-panel" hidden aria-label="Compare selected picks"
+                class="rounded-lg bg-surface-container-low/95 backdrop-blur-md border border-primary p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                        <span class="material-symbols-outlined text-primary text-title-lg"
+                            aria-hidden="true">compare_arrows</span>
+                        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Compare
+                            Picks</h2>
+                    </div>
+                    <button id="btn-close-compare" data-component-id="button-icon" data-component-type="button"
+                        data-component-variant="icon" type="button" aria-label="Close comparison panel"
+                        class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                    </button>
+                </div>
+                <div id="compare-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md"></div>
+            </section>
+
+            <!-- 4. Recommendation Cards Grid (Up to 5 Cards) -->
+            <section aria-labelledby="results-heading" class="flex flex-col gap-gutter-lg">
+                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs sm:gap-gutter-md">
+                    <h2 id="results-heading" data-design-text-token="headline-md"
+                        class="font-headline text-headline-md text-on-surface">Top Vibe Matches</h2>
+                    <span id="results-count" data-design-text-token="label-md"
+                        class="font-label text-label-md text-on-surface-variant tabular-nums">Showing 5 of 3,000 curated
+                        titles</span>
+                </div>
+
+                <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+                    <!-- Cards rendered cleanly by initial HTML + interactive JS updates -->
+                </div>
+            </section>
+
+        </main>
+
+        <!-- 5. Mandatory Attribution Footer -->
+        <footer class="border-t border-outline-variant py-gutter-lg px-gutter-md text-center">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by
+                JustWatch.
+            </p>
+        </footer>
+    </div>
+
+    <script
+        data-stitch-original-script="6773a420cfeda673===../../images/poster_chhichhore.jpg|||3d4b6b16931e8f1a===../../images/poster_karwaan.jpg|||eb3faed7087a6a92===../../images/poster_queen.jpg|||3032acbba399f78a===../../images/poster_bareilly.jpg|||f964b85d4c6c7c61===../../images/poster_panchayat.jpg|||3d4b6b16931e8f1a===../../images/poster_karwaan.jpg|||6773a420cfeda673===../../images/poster_chhichhore.jpg|||f964b85d4c6c7c61===../../images/poster_panchayat.jpg">
+            const TITLES = [
+                {
+                    id: "chhichhore",
+                    title: "Chhichhore",
+                    type: "Movie",
+                    year: 2019,
+                    language: "Hindi",
+                    runtimeOrSeries: "143 min",
+                    runtimeMinutes: 143,
+                    certificate: "UA",
+                    rating: "8.3 / 10",
+                    hook: "A bittersweet reunion of college misfits who proved losing isn't the end.",
+                    whyMatches: "Balances laugh-out-loud hostel chaos with heartfelt friendship under 150 minutes. Zero heavy melodrama.",
+                    streaming: ["JioHotstar · Free with ads"],
+                    checked: "2026-11-21",
+                    poster: "https://lh3.googleusercontent.com/aida/ALJJyrCqEJYsQDuzGMW70vcoB7uNr9NokfzI-uqGKSzIpA6bpo1RDS1YBHdR2o0vw_UYLLEm1wAhTZkbCMujqUwnooDOISx7Mtf17ZB5ATV9qGJ0i6X8zrr-zk1BYg3Rv9OdYmH3kuDKdSX2jYIKaCqC_B7G00JmrtZEcSqIehoxw8qmGxeMbNb4brVIXuRFytaexP-D8IA-4HtszGMsOR7TzIIy_x1X5rr-e5v3hxueowkh77Kfx2ZuJcy07AOF",
+                    tmdbUrl: "https://www.themoviedb.org/movie/596650",
+                    moods: ["Feel-Good", "Comedy", "Slice-of-Life"],
+                    triggers: [],
+                    groupFriendly: true
+                },
+                {
+                    id: "karwaan",
+                    title: "Karwaan",
+                    type: "Movie",
+                    year: 2018,
+                    language: "Hindi",
+                    runtimeOrSeries: "114 min",
+                    runtimeMinutes: 114,
+                    certificate: "U",
+                    rating: "7.6 / 10",
+                    hook: "Two mismatched friends and a spirited teenager take a chaotic road trip across Kerala.",
+                    whyMatches: "Dry wit, gentle scenery, and effortless banter between reluctant travel companions at a breezy 114 minutes.",
+                    streaming: ["Amazon Prime Video · Subscription"],
+                    checked: "2026-11-21",
+                    poster: "https://lh3.googleusercontent.com/aida/ALJJyrBtBA7HCYWv77ZZJBKjhU7pILalOg3ttJhTRUCofoznTEh-9E-PxMApw38dIHTQc92H-IGJcYmD61unudqXAoYZi9nZ2Lp54DZHQ_L5u5kJkY8HfpGEcSueNVQnBpTcIXA23eDeW4LwCzz9aJr0HLTgkW-12zGUpIRYI9do_-Gvzb-KxTIdIL8yCKKdsWV6d2vuVt4R-Jdgrmr8myh8ZOTfvU74_BL8a1QOtCZEZaXOQD8KB4dAv0kO",
+                    tmdbUrl: "https://www.themoviedb.org/movie/531215",
+                    moods: ["Feel-Good", "Comedy", "Slice-of-Life"],
+                    triggers: [],
+                    groupFriendly: true
+                },
+                {
+                    id: "queen",
+                    title: "Queen",
+                    type: "Movie",
+                    year: 2013,
+                    language: "Hindi",
+                    runtimeOrSeries: "146 min",
+                    runtimeMinutes: 146,
+                    certificate: "UA",
+                    rating: "8.2 / 10",
+                    hook: "Jilted before her wedding, a shy Delhi woman flies solo on her honeymoon to Paris and Amsterdam.",
+                    whyMatches: "Uplifting self-discovery fueled by spontaneous friendships across hostels and street cafes in 146 minutes.",
+                    streaming: ["Netflix · Subscription"],
+                    checked: "2026-11-21",
+                    poster: "https://lh3.googleusercontent.com/aida/ALJJyrBY5QxBvgbC1gM27R-XK-7WXItb-Uey02a6eMnhVVNDIVohIQUiHw-luElAIxOZFaQVzy_kOU2IylXFd8wdjiqVGOTRi3pJU0QunN-AYOBK15WK8ZEBzgugV-jTWaGsYR-IMXmwChq7DVtUMuZoB0ix65vCxVJCohDrmoVwUSVVLPdPSGUnbRtskHmDb6tiJyp5sxRblMDCGYQbEpAxwyTEuymjspfPPwPqi2uws_AjUn_EsIem",
+                    tmdbUrl: "https://www.themoviedb.org/movie/254079",
+                    moods: ["Feel-Good", "Comedy"],
+                    triggers: [],
+                    groupFriendly: true
+                },
+                {
+                    id: "bareilly",
+                    title: "Bareilly Ki Barfi",
+                    type: "Movie",
+                    year: 2017,
+                    language: "Hindi",
+                    runtimeOrSeries: "116 min",
+                    runtimeMinutes: 116,
+                    certificate: "U",
+                    rating: "7.5 / 10",
+                    hook: "A free-spirited small-town reader goes looking for the mysterious author who stole her heart.",
+                    whyMatches: "Sparkling buddy chemistry, playful misunderstandings, and warm family humor in under two hours.",
+                    streaming: ["JioHotstar · Free with ads", "Netflix · Subscription"],
+                    checked: "2026-11-21",
+                    poster: "https://lh3.googleusercontent.com/aida/ALJJyrC0fMSv2Fe3tfcMApuUGJhkCYH1q5ZqtDWXJRRENckyqEOVEmtydFwFs558NPEeEaQmp5cwnhWUJxhXZUUPSPDmPm_pQWkXzkL8neAEnJIZNKVrS3cG51kL052IuHdFseYCXjF5LgJALaPw6LhLsXI0NRdc3zknyRyNqWpyVoXnLCCqICQovtZSe7OFT9nWkBDc4Hzon0gYidKuTKzPyJ-fYb_fDcCTKg08lG6hFrbRlPnmsKoKs-OQQh0",
+                    tmdbUrl: "https://www.themoviedb.org/movie/459669",
+                    moods: ["Feel-Good", "Comedy"],
+                    triggers: [],
+                    groupFriendly: true
+                },
+                {
+                    id: "panchayat",
+                    title: "Panchayat",
+                    type: "Series",
+                    year: 2020,
+                    language: "Hindi",
+                    runtimeOrSeries: "3 Seasons · 24 Episodes",
+                    runtimeMinutes: 35,
+                    certificate: "UA",
+                    rating: "9.0 / 10",
+                    hook: "An engineering graduate reluctantly takes a village council secretary job in rural Phulera.",
+                    whyMatches: "Bite-sized 35-minute episodes brimming with understated comedy, loyal friendships, and cozy rural charm.",
+                    streaming: ["Amazon Prime Video · Subscription"],
+                    checked: "2026-11-21",
+                    poster: "https://lh3.googleusercontent.com/aida/ALJJyrBdT_TSju6eKmgCy5l0cUnYZ3KkM-kI1T69ZbVdECRjyOJA1Umjb22rinknqk-7798GCP5jkrbnhdik-_K25qQ_eS5UpD60cpWZXduvmtzI2oXhJkehVE__qPwnCKu52PFmXhl4ZYZYKmNbd2fcQkTcds960WQwZMNutYLV73iYdnsoSEbqV3jv8SdZL8ABVU2zuDb0zOrVZzZxQRo8NaaaAep34D5UQ-CICkH4l1J902M2no-hVlT4hUs0",
+                    tmdbUrl: "https://www.themoviedb.org/tv/101352",
+                    moods: ["Feel-Good", "Comedy", "Slice-of-Life"],
+                    triggers: [],
+                    groupFriendly: true
+                },
+                {
+                    id: "andhadhun",
+                    title: "Andhadhun",
+                    type: "Movie",
+                    year: 2018,
+                    language: "Hindi",
+                    runtimeOrSeries: "139 min",
+                    runtimeMinutes: 139,
+                    certificate: "UA",
+                    rating: "8.2 / 10",
+                    hook: "A supposedly blind pianist stumbles into a murder cover-up that keeps twisting.",
+                    whyMatches: "Razor-sharp black-comedy suspense with relentless surprises and zero wasted minutes.",
+                    streaming: ["JioHotstar · Free with ads"],
+                    checked: "2026-11-21",
+                    poster: "https://lh3.googleusercontent.com/aida/ALJJyrBtBA7HCYWv77ZZJBKjhU7pILalOg3ttJhTRUCofoznTEh-9E-PxMApw38dIHTQc92H-IGJcYmD61unudqXAoYZi9nZ2Lp54DZHQ_L5u5kJkY8HfpGEcSueNVQnBpTcIXA23eDeW4LwCzz9aJr0HLTgkW-12zGUpIRYI9do_-Gvzb-KxTIdIL8yCKKdsWV6d2vuVt4R-Jdgrmr8myh8ZOTfvU74_BL8a1QOtCZEZaXOQD8KB4dAv0kO",
+                    tmdbUrl: "https://www.themoviedb.org/movie/534780",
+                    moods: ["Mystery", "Thriller", "Comedy"],
+                    triggers: ["Violence"],
+                    groupFriendly: true
+                },
+                {
+                    id: "kirik-party",
+                    title: "Kirik Party",
+                    type: "Movie",
+                    year: 2016,
+                    language: "Kannada",
+                    runtimeOrSeries: "165 min",
+                    runtimeMinutes: 165,
+                    certificate: "U",
+                    rating: "8.3 / 10",
+                    hook: "A mischievous engineering student and his hostel gang navigate love, pranks, and growing up.",
+                    whyMatches: "Pure Kannada campus nostalgia with infectious group comedy and memorable music on JioHotstar.",
+                    streaming: ["JioHotstar · Free with ads"],
+                    checked: "2026-11-21",
+                    poster: "https://lh3.googleusercontent.com/aida/ALJJyrCqEJYsQDuzGMW70vcoB7uNr9NokfzI-uqGKSzIpA6bpo1RDS1YBHdR2o0vw_UYLLEm1wAhTZkbCMujqUwnooDOISx7Mtf17ZB5ATV9qGJ0i6X8zrr-zk1BYg3Rv9OdYmH3kuDKdSX2jYIKaCqC_B7G00JmrtZEcSqIehoxw8qmGxeMbNb4brVIXuRFytaexP-D8IA-4HtszGMsOR7TzIIy_x1X5rr-e5v3hxueowkh77Kfx2ZuJcy07AOF",
+                    tmdbUrl: "https://www.themoviedb.org/movie/432813",
+                    moods: ["Feel-Good", "Comedy"],
+                    triggers: [],
+                    groupFriendly: true
+                },
+                {
+                    id: "iron-man-binge",
+                    title: "Minnal Murali",
+                    type: "Movie",
+                    year: 2021,
+                    language: "Malayalam",
+                    runtimeOrSeries: "158 min",
+                    runtimeMinutes: 158,
+                    certificate: "UA",
+                    rating: "7.8 / 10",
+                    hook: "A small-town tailor struck by lightning discovers superpowers and a rival with the same gift.",
+                    whyMatches: "Witty origin-story energy, inventive action set pieces, and charismatic hero banter built for a weekend watch.",
+                    streaming: ["Netflix · Subscription"],
+                    checked: "2026-11-21",
+                    poster: "https://lh3.googleusercontent.com/aida/ALJJyrBdT_TSju6eKmgCy5l0cUnYZ3KkM-kI1T69ZbVdECRjyOJA1Umjb22rinknqk-7798GCP5jkrbnhdik-_K25qQ_eS5UpD60cpWZXduvmtzI2oXhJkehVE__qPwnCKu52PFmXhl4ZYZYKmNbd2fcQkTcds960WQwZMNutYLV73iYdnsoSEbqV3jv8SdZL8ABVU2zuDb0zOrVZzZxQRo8NaaaAep34D5UQ-CICkH4l1J902M2no-hVlT4hUs0",
+                    tmdbUrl: "https://www.themoviedb.org/movie/713083",
+                    moods: ["Sci-Fi Action", "Comedy"],
+                    triggers: ["Violence"],
+                    groupFriendly: true
+                }
+            ];
+
+            const state = {
+                query: "Feel-good Hindi comedy about friends under 150 mins",
+                selectedMoods: new Set(["Feel-Good", "Comedy"]),
+                groupMode: false,
+                watchTime: "150",
+                exclusions: new Set(),
+                compareIds: new Set(),
+                compareOpen: false
+            };
+
+            const cardsGrid = document.getElementById("cards-grid");
+            const resultsCount = document.getElementById("results-count");
+            const searchInput = document.getElementById("vibe-search-input");
+            const qaQuestion = document.getElementById("qa-question");
+            const qaAnswer = document.getElementById("qa-answer");
+            const dnaMood = document.getElementById("dna-mood");
+            const dnaThemes = document.getElementById("dna-themes");
+            const dnaLanguage = document.getElementById("dna-language");
+            const dnaIntensity = document.getElementById("dna-intensity");
+            const compareToggleLabel = document.getElementById("compare-toggle-label");
+            const comparePanel = document.getElementById("compare-panel");
+            const compareGrid = document.getElementById("compare-grid");
+
+            function getFilteredTitles() {
+                const q = state.query.toLowerCase();
+                let filtered = TITLES.filter(item => {
+                    for (const ex of state.exclusions) {
+                        if (item.triggers.includes(ex)) return false;
+                    }
+                    if (state.watchTime === "120" && item.runtimeMinutes > 120) return false;
+                    if (state.watchTime === "150" && item.runtimeMinutes > 150 && item.type === "Movie") return false;
+                    if (q.includes("kannada") && item.language !== "Kannada") return false;
+                    if (q.includes("free-to-watch") && !item.streaming.some(s => s.includes("Free"))) return false;
+                    if (q.includes("thriller") && !item.moods.includes("Thriller") && !item.moods.includes("Mystery")) return false;
+                    if (q.includes("iron man") && !item.moods.includes("Sci-Fi Action")) return false;
+                    return true;
+                });
+                if (filtered.length === 0) {
+                    filtered = TITLES.slice(0, 5);
+                }
+                return filtered.slice(0, 5);
+            }
+
+            function renderCards() {
+                const items = getFilteredTitles();
+                resultsCount.textContent = `Showing ${items.length} of 3,000 curated titles`;
+                cardsGrid.innerHTML = items.map(item => {
+                    const isChecked = state.compareIds.has(item.id);
+                    return `
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="h-full rounded-lg bg-surface-container-low/90 backdrop-blur-md border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change"
+          >
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex gap-gutter-md items-start">
+                <div class="w-24 aspect-[2/3] rounded-md overflow-hidden bg-surface-container shrink-0 border border-outline-variant">
+                  <img src="${item.poster}" alt="${item.title} poster" class="w-full h-full object-cover" />
+                </div>
+                <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+                  <div class="flex items-start justify-between gap-gutter-xs">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">${item.title}</h3>
+                    <span
+                      data-component-id="badge-status"
+                      data-component-type="badge"
+                      data-component-variant="status"
+                      role="status"
+                      class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface shrink-0"
+                    >
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">${item.type}</span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">${item.year} · ${item.language}</p>
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">${item.runtimeOrSeries}</span>
+                    <span
+                      data-component-id="badge-numeric"
+                      data-component-type="badge"
+                      data-component-variant="numeric"
+                      role="status"
+                      class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-secondary-container text-on-secondary-container"
+                    >
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">${item.certificate}</span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">★ ${item.rating}</p>
+                </div>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm italic text-on-surface text-pretty">"${item.hook}"</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">${item.whyMatches}</p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap gap-gutter-xs">
+                  ${item.streaming.map(s => `
+                    <span
+                      data-component-id="badge-success"
+                      data-component-type="badge"
+                      data-component-variant="success"
+                      role="status"
+                      class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-primary-container text-on-primary-container"
+                    >
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">${s}</span>
+                    </span>
+                  `).join("")}
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Checked: ${item.checked}</span>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <button
+                type="button"
+                data-like-title="${item.title}"
+                class="more-like-btn inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change"
+              >
+                <span data-design-text-token="label-md" class="font-label text-label-md">More Like This</span>
+              </button>
+              <div class="flex items-center gap-gutter-md">
+                <label class="inline-flex items-center gap-gutter-xs cursor-pointer text-on-surface-variant hover:text-on-surface">
+                  <input
+                    type="checkbox"
+                    data-compare-id="${item.id}"
+                    ${isChecked ? "checked" : ""}
+                    class="compare-checkbox rounded-sm bg-surface-container border-outline-variant text-primary focus:ring-primary"
+                  />
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Compare</span>
+                </label>
+                <a
+                  href="${item.tmdbUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-gutter-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change"
+                >
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">TMDB</span>
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </footer>
+          </article>
+        `;
+                }).join("");
+
+                bindCardEvents();
+            }
+
+            function renderCompare() {
+                compareToggleLabel.textContent = `Compare Picks (${state.compareIds.size}/3)`;
+                if (!state.compareOpen || state.compareIds.size === 0) {
+                    comparePanel.hidden = true;
+                    return;
+                }
+                comparePanel.hidden = false;
+                const selected = TITLES.filter(t => state.compareIds.has(t.id));
+                compareGrid.innerHTML = selected.map(item => `
+        <div class="p-gutter-md rounded-md bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">${item.title}</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">★ ${item.rating}</span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${item.type} · ${item.language} · ${item.runtimeOrSeries} · ${item.certificate}</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">${item.streaming[0]}</span>
+        </div>
+      `).join("");
+            }
+
+            function updateVibeDNA(promptText) {
+                qaQuestion.textContent = `"${promptText}"`;
+                const q = promptText.toLowerCase();
+                if (q.includes("kannada")) {
+                    dnaMood.textContent = "Light · Nostalgic";
+                    dnaThemes.textContent = "Campus · Friendship";
+                    dnaLanguage.textContent = "Kannada";
+                    dnaIntensity.textContent = "Low · Easygoing";
+                    qaAnswer.textContent = "Filtered for light Kannada comedies streaming free with ads on JioHotstar, prioritizing warm ensemble humor.";
+                } else if (q.includes("thriller") || q.includes("suspense")) {
+                    dnaMood.textContent = "Tense · Clever";
+                    dnaThemes.textContent = "Twists · Dark Humor";
+                    dnaLanguage.textContent = "Hindi";
+                    dnaIntensity.textContent = "Medium-High";
+                    qaAnswer.textContent = "Prioritized tight, spoiler-free thrillers available free with ads in India, balancing smart twists with brisk pacing.";
+                } else if (q.includes("iron man")) {
+                    dnaMood.textContent = "Witty · High-Energy";
+                    dnaThemes.textContent = "Origin Story · Tech";
+                    dnaLanguage.textContent = "Malayalam · Hindi";
+                    dnaIntensity.textContent = "Medium · Action";
+                    qaAnswer.textContent = "Matched on charismatic hero banter, inventive superpower discovery, and crowd-pleasing weekend pacing.";
+                } else {
+                    dnaMood.textContent = Array.from(state.selectedMoods).slice(0, 2).join(" · ") || "Warm · Feel-Good";
+                    dnaThemes.textContent = state.groupMode ? "Group Watch · Crowd-Pleaser" : "Friendship · Nostalgia";
+                    dnaLanguage.textContent = "Hindi";
+                    dnaIntensity.textContent = "Light · Comfort";
+                    qaAnswer.textContent = "Matched on warm ensemble camaraderie, gentle humor, and tight pacing under 150 minutes. Each pick pairs low-stress storytelling with verified streaming access in India.";
+                }
+            }
+
+            function bindCardEvents() {
+                document.querySelectorAll(".more-like-btn").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        const title = btn.getAttribute("data-like-title");
+                        state.query = `More like ${title}`;
+                        searchInput.value = state.query;
+                        updateVibeDNA(state.query);
+                        renderCards();
+                    });
+                });
+
+                document.querySelectorAll(".compare-checkbox").forEach(cb => {
+                    cb.addEventListener("change", () => {
+                        const id = cb.getAttribute("data-compare-id");
+                        if (cb.checked) {
+                            if (state.compareIds.size >= 3) {
+                                cb.checked = false;
+                                return;
+                            }
+                            state.compareIds.add(id);
+                        } else {
+                            state.compareIds.delete(id);
+                        }
+                        renderCompare();
+                    });
+                });
+            }
+
+            async function fetchRecommendations(mode = "search", seedTitleId = null) {
+                qaQuestion.textContent = `"${state.query}"`;
+                qaAnswer.textContent = "Searching Movie Buddy...";
+                try {
+                    const res = await fetch("/api/recommend", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            query: state.query,
+                            moods: Array.from(state.selectedMoods),
+                            watch_time: state.watchTime,
+                            exclusions: Array.from(state.exclusions),
+                            group_mode: state.groupMode,
+                            mode: mode,
+                            seed_title_id: seedTitleId
+                        })
+                    });
+                    const data = await res.json();
+                    if (data.vibe_dna) {
+                        dnaMood.textContent = data.vibe_dna.mood || "—";
+                        dnaThemes.textContent = data.vibe_dna.themes || "—";
+                        dnaLanguage.textContent = data.vibe_dna.language || "—";
+                        dnaIntensity.textContent = data.vibe_dna.intensity || "—";
+                    }
+                    qaAnswer.textContent = data.answer || "No response received.";
+                    if (Array.isArray(data.cards)) {
+                        TITLES.length = 0;
+                        TITLES.push(...data.cards);
+                    }
+                    renderCards();
+                    renderCompare();
+                } catch (err) {
+                    qaAnswer.textContent = "Could not reach Movie Buddy server. Please try again.";
+                }
+            }
+
+            document.getElementById("vibe-search-form").addEventListener("submit", e => {
+                e.preventDefault();
+                state.query = searchInput.value.trim() || "Feel-good Hindi comedy under 2.5 hrs";
+                fetchRecommendations("search");
+            });
+
+            document.querySelectorAll(".prompt-chip").forEach(chip => {
+                chip.addEventListener("click", () => {
+                    const prompt = chip.getAttribute("data-prompt");
+                    state.query = prompt;
+                    searchInput.value = prompt;
+                    if (prompt.includes("2.5 hrs")) {
+                        state.watchTime = "150";
+                        document.getElementById("watch-time-select").value = "150";
+                    } else if (prompt.includes("binge")) {
+                        state.watchTime = "binge";
+                        document.getElementById("watch-time-select").value = "binge";
+                    } else {
+                        state.watchTime = "any";
+                        document.getElementById("watch-time-select").value = "any";
+                    }
+                    fetchRecommendations("search");
+                });
+            });
+
+            const btnVibeMixer = document.getElementById("btn-vibe-mixer");
+            const panelVibeMixer = document.getElementById("panel-vibe-mixer");
+            btnVibeMixer.addEventListener("click", () => {
+                const open = panelVibeMixer.hidden;
+                panelVibeMixer.hidden = !open;
+                btnVibeMixer.setAttribute("aria-pressed", String(open));
+            });
+
+            const btnComfort = document.getElementById("btn-comfort-filter");
+            const panelComfort = document.getElementById("panel-comfort-filter");
+            btnComfort.addEventListener("click", () => {
+                const open = panelComfort.hidden;
+                panelComfort.hidden = !open;
+                btnComfort.setAttribute("aria-pressed", String(open));
+            });
+
+            const btnGroup = document.getElementById("btn-group-pick");
+            btnGroup.addEventListener("click", () => {
+                state.groupMode = !state.groupMode;
+                btnGroup.setAttribute("aria-pressed", String(state.groupMode));
+                btnGroup.classList.toggle("border-primary", state.groupMode);
+                updateVibeDNA(state.query);
+            });
+
+            document.getElementById("watch-time-select").addEventListener("change", e => {
+                state.watchTime = e.target.value;
+                renderCards();
+            });
+
+            document.querySelectorAll(".comfort-checkbox").forEach(cb => {
+                cb.addEventListener("change", () => {
+                    if (cb.checked) state.exclusions.add(cb.value);
+                    else state.exclusions.delete(cb.value);
+                    renderCards();
+                });
+            });
+
+            document.querySelectorAll(".mood-pill").forEach(pill => {
+                pill.addEventListener("click", () => {
+                    const mood = pill.getAttribute("data-mood");
+                    const active = pill.getAttribute("aria-pressed") === "true";
+                    pill.setAttribute("aria-pressed", String(!active));
+                    if (active) {
+                        state.selectedMoods.delete(mood);
+                        pill.classList.remove("bg-primary-container", "border-primary", "text-on-primary-container");
+                        pill.classList.add("bg-surface-container", "border-outline-variant", "text-on-surface-variant");
+                    } else {
+                        state.selectedMoods.add(mood);
+                        pill.classList.add("bg-primary-container", "border-primary", "text-on-primary-container");
+                        pill.classList.remove("bg-surface-container", "border-outline-variant", "text-on-surface-variant");
+                    }
+                    updateVibeDNA(state.query);
+                    renderCards();
+                });
+            });
+
+            document.getElementById("btn-surprise-me").addEventListener("click", () => {
+                state.query = "Surprise me!";
+                searchInput.value = state.query;
+                fetchRecommendations("surprise");
+            });
+
+            document.getElementById("btn-compare-toggle").addEventListener("click", () => {
+                state.compareOpen = !state.compareOpen;
+                document.getElementById("btn-compare-toggle").setAttribute("aria-pressed", String(state.compareOpen));
+                renderCompare();
+            });
+
+            document.getElementById("btn-close-compare").addEventListener("click", () => {
+                state.compareOpen = false;
+                document.getElementById("btn-compare-toggle").setAttribute("aria-pressed", "false");
+                renderCompare();
+            });
+
+            renderCards();
+            renderCompare();
+        </script>
+
+
+</body>
+
+</html>

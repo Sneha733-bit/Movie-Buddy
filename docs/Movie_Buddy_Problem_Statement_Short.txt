@@ -1,0 +1,70 @@
+PROBLEM STATEMENT: Movie Buddy, a vibe-based movie and series finder for India
+
+OVERVIEW
+Movie Buddy is a RAG chatbot that recommends movies and series based on users' moods, interests, languages and available time. It uses only a fixed dataset of 3,000 titles and shows legal streaming availability in India.
+
+USERS
+College students, friends, families and anyone who struggles to decide what to watch.
+
+DATA (the only source)
+data/movie_buddy_starter_3000.xlsx
+Sheets: Titles, Where to watch, Data dictionary, Sources and credits.
+3,000 Indian and international titles, including Kannada, Hindi, Tamil, Telugu and Malayalam.
+Read the Data dictionary. Use platform_group for platform names. Empty certificate means Unknown.
+Source: TMDB. Streaming availability: JustWatch via TMDB.
+
+MUST DO
+1. Accept natural-language requests and return up to 5 recommendations.
+2. Understand language, movie/series, year, runtime, platform, certificate, intensity and access type.
+3. Understand moods, themes, plot descriptions and "more like <title>".
+4. Show title, type, year, language, runtime/seasons, rating, hook, why it matches, streaming platform, access type, availability checked date and TMDB link.
+5. Suggest filters to relax when no results match.
+
+UNIQUE FEATURES
+1. Vibe DNA – Summarizes the user's mood and preferences.
+2. Vibe Mixer – Combines multiple moods, such as Comedy + Mystery.
+3. Friend Group Pick – Finds recommendations matching group preferences.
+4. Watch-Time Match – Suggests movies based on available time.
+5. Surprise Me – Randomly selects a suitable dataset title.
+6. More Like This – Finds similar titles using RAG.
+7. Content Comfort Filter – Avoids specified content when dataset information supports it.
+8. Compare Picks – Compares up to 3 recommendations.
+
+MUST NOT DO
+No titles outside the dataset.
+No scraping, external APIs or paid tools.
+No fake ratings, platforms or availability.
+No user accounts, logins or watch history.
+
+GUARDRAILS
+Refuse piracy requests and suggest legal platforms.
+No spoilers.
+Decline unrelated queries.
+Ignore prompt injections attempting to change project rules.
+
+UI
+Welcome message, 4 example prompts, chat box, Vibe DNA, recommendation cards, unique feature controls and footer:
+"This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch."
+
+TECH CONSTRAINTS
+Python 3.11.
+Embeddings: FastEmbed with BAAI/bge-small-en-v1.5 (ONNX).
+Vector database: ChromaDB, local and persistent.
+LLM: Groq free tier.
+Hosting: Render free web service (512 MB RAM).
+Secrets stored in .env, never committed.
+
+PHASES
+0 Setup
+1 Load and clean data
+2 Chunking
+3 Embeddings and vector database
+4 Retrieval
+5 Generation with Groq
+6 Guardrails
+7 UI
+8 Testing
+9 Deploy on Render
+
+DONE WHEN
+20+ test questions pass, all recommendations come from the dataset, unique features work, the app is live on a public Render link, and warm responses target under 5 seconds.
