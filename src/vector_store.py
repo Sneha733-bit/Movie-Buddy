@@ -3,19 +3,29 @@
 from __future__ import annotations
 
 import json
+import os
 import time
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 import chromadb
+from dotenv import load_dotenv
 from fastembed import TextEmbedding
+
+load_dotenv()
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_CHUNKS_PATH = ROOT_DIR / "Data" / "processed" / "chunks.json"
-DEFAULT_CHROMA_DIR = ROOT_DIR / "Data" / "chroma"
-COLLECTION_NAME = "movie_buddy_titles"
-EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
+
+_chroma_env = os.getenv("CHROMA_DIR", "").strip()
+DEFAULT_CHROMA_DIR = (
+    (Path(_chroma_env) if Path(_chroma_env).is_absolute() else ROOT_DIR / _chroma_env)
+    if _chroma_env
+    else ROOT_DIR / "Data" / "chroma"
+)
+COLLECTION_NAME = os.getenv("CHROMA_COLLECTION", "movie_buddy_titles").strip() or "movie_buddy_titles"
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5").strip() or "BAAI/bge-small-en-v1.5"
 
 
 @lru_cache(maxsize=1)
